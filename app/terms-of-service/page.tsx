@@ -23,11 +23,12 @@ const terms: [string, string | string[]][] = [
   ],
   [
     "Your content",
-    "Photos, posts, comments, messages and wardrobe details you add remain yours. You give Zirccle permission to store, process and display them as needed to run the Service: for example, to show your posts to other users, to deliver your messages, and to have an AI model describe a clothing photo. This permission ends when you delete the content or your account. Only upload content you have the right to share.",
+    "Photos, posts, comments, messages and wardrobe details you add remain yours. You give Zirccle permission to store, process and display them as needed to run the Service: for example, to show your posts to other users, to deliver your messages, to check content against our rules before it is published, and to have an AI model describe a clothing photo. This permission ends when you delete the content or your account. Only upload content you have the right to share.",
   ],
   [
     "Rules for posts, comments and messages",
     [
+      "Zirccle has no tolerance for abusive content or abusive users. These rules also apply to your name and bio.",
       "No content that is illegal, hateful, harassing, threatening, sexually explicit, or that exploits or endangers children.",
       "No content that infringes someone else's copyright, trademark or privacy, including photos of people who have not agreed to be posted.",
       "No spam, scams, impersonation, or attempts to collect other users' information.",
@@ -36,7 +37,12 @@ const terms: [string, string | string[]][] = [
   ],
   [
     "Reporting and moderation",
-    "You can report a post and block a user from inside the app. We review reports and may remove content, limit features, or suspend or close an account that breaks these terms, with or without notice. To report something the app does not let you report, email admin@zirccle.com.",
+    [
+      "Posts, photos, comments, messages, and changes to your name and bio go through an automated check before other people can see them. Content the check flags is not published. The Privacy Policy explains how the check works.",
+      "No automated check catches everything. You can report a post, a comment, a message or a person, and block a person, from inside the app.",
+      "We review reports and may remove content, limit features, or suspend or close an account that breaks these terms, with or without notice.",
+      "If you think we made a mistake, or want to report something the app does not let you report, email admin@zirccle.com.",
+    ],
   ],
   [
     "AI styling features",
@@ -90,7 +96,7 @@ export default function TermsOfServicePage() {
           <article className="mt-10 rounded-3xl bg-white p-6 shadow-soft md:p-10">
             <div className="rounded-2xl bg-surface-container-low p-5">
               <p className="text-sm font-semibold uppercase tracking-[0.12em] text-primary">Last updated</p>
-              <p className="mt-2 text-lg text-muted-strong">2026-10-11</p>
+              <p className="mt-2 text-lg text-muted-strong">2026-12-23</p>
             </div>
             <div className="mt-10 space-y-8">
               {terms.map(([title, text]) => (
