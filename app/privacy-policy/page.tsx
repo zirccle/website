@@ -16,29 +16,40 @@ const sections: [string, string | string[]][] = [
   [
     "Information We Collect",
     [
-      "Account details: your name and email address. If you sign in with Google, we receive your name and email from Google. Passwords are handled by our sign-in provider and are never stored on Zirccle's servers.",
+      "Account details: your name and email address. If you sign in with Google or Apple, we receive your name and email from them. With Apple you can choose Hide My Email, and we then receive only a private relay address. Passwords are handled by our sign-in provider and are never stored on Zirccle's servers.",
       "Photos: pictures of clothing you add to your wardrobe and pictures you post. The App reads a photo only when you pick it or take it; it does not scan your photo library.",
       "Content you create: wardrobe items and their details, outfits, posts, captions, comments, ratings, saved posts, follows, your style profile, and messages you send to other users or to the AI stylist.",
+      "Reports: if you report a post, comment, message or person, we receive the reason and a copy of the reported text.",
       "Approximate location: only if you allow it, and only to fetch the local weather for outfit suggestions. The coordinates are used for the weather lookup and are not tied to your profile or shown to other users.",
       "Push notification token: if you turn notifications on, a token that lets us send them to your device.",
       "Diagnostics: crash and error reports, with your name and email left out, plus the device model and OS version needed to fix the problem.",
-      "Website: the email address you give us if you join the waitlist or contact us.",
+      "Website: the email address you give us if you join the waitlist or contact us, and basic visit statistics (pages viewed, page speed, browser and country).",
     ],
   ],
   [
     "How We Use Information",
-    "We use this information to run the App: to sign you in, store and show your wardrobe, describe a clothing photo with AI, suggest outfits, show your posts to other users, deliver your messages, send notifications you have turned on, and find and fix errors. We do not use your information for advertising, and we do not build advertising profiles.",
+    "We use this information to run the App: to sign you in, store and show your wardrobe, describe a clothing photo with AI, suggest outfits, show your posts to other users, deliver your messages, check content against our rules, act on reports, send notifications you have turned on, and find and fix errors. We do not use your information for advertising, and we do not build advertising profiles.",
   ],
   [
     "AI Features",
-    "When you add a clothing photo, the photo is sent to an AI model provider so it can describe the item (type, colour, fit). When you chat with the AI stylist, your messages are sent to the same provider to produce a reply. These are processed to answer your request and are not used by us to train models.",
+    "The App asks before it sends anything to our AI provider, Groq. If you allow it, clothing photos you add are sent so the item can be described (type, colour, fit), and when you chat with the AI stylist we send your messages, a summary of your wardrobe and style, and captions of posts you saved or rated highly. If you do not allow it, photos are described by a simpler tool on our own servers and the AI stylist is not available. You can change your choice in Settings, Privacy & Security. We do not use this content to train models.",
+  ],
+  [
+    "Safety Checks",
+    [
+      "To keep abusive content off Zirccle, what you share is checked by an automated system from OpenAI before other people can see it: posts and their photos, comments, messages to other users, and your name and bio when you edit them.",
+      "The App asks for your permission first. If you do not allow it, you can still use your wardrobe, but you cannot post, comment, message or edit your profile text. You can change your choice in Settings, Privacy & Security.",
+      "We send only the text and photo being checked, without saying whose account it came from. OpenAI states that it does not use content sent to this service to train its models and does not keep it.",
+      "Content the check flags is not published. The check can make mistakes; email admin@zirccle.com if you think it got something wrong.",
+      "People who moderate Zirccle can see content that is reported to us, including a reported message.",
+    ],
   ],
   [
     "Sharing and Disclosure",
     [
       "We do not sell your personal information, and we do not share it with advertisers.",
       "Other users can see what you choose to publish: your name, profile, posts, comments and ratings. Messages are visible to the people in the conversation. Your wardrobe is private unless you post from it.",
-      "Service providers that process data for us, only to provide their service: Amazon Web Services (hosting, database and photo storage), Clerk (sign-in and account security), Google (only if you use Google sign-in), Groq (AI photo descriptions and stylist replies), Open-Meteo (weather for the coordinates you allow), Expo (delivery of push notifications), and Sentry (crash and error reports).",
+      "Service providers that process data for us, only to provide their service: Amazon Web Services (App hosting, database and photo storage), Vercel (website hosting and visit statistics), Clerk (sign-in and account security), Google (Google sign-in if you use it, and storage of waitlist email addresses), Apple (only if you use Sign in with Apple), Groq (AI photo descriptions and stylist replies, only if you allow it), OpenAI (safety checks on what you share, only if you allow it), Open-Meteo (weather for the coordinates you allow), Expo (delivery of push notifications), and Sentry (crash and error reports).",
       "We may disclose information when the law requires it.",
     ],
   ],
@@ -53,7 +64,7 @@ const sections: [string, string | string[]][] = [
   ],
   [
     "Data Retention and Deletion",
-    "We keep your data for as long as your account exists. When you delete your account, your profile, photos, wardrobe, posts, comments, ratings, messages and sign-in identity are deleted straight away. Server logs are kept for 7 days and error reports for up to 90 days; these do not contain your name or email.",
+    "We keep your data for as long as your account exists. When you delete your account, your profile, photos, wardrobe, posts, comments, ratings, messages and sign-in identity are deleted straight away. Reports you made are deleted too. If someone reported you, the report, which can include a copy of the reported text, may be kept without a link to your account. Server logs are kept for 7 days and error reports for up to 90 days; these do not contain your name or email.",
   ],
   [
     "Security",
@@ -65,7 +76,7 @@ const sections: [string, string | string[]][] = [
   ],
   [
     "Your Rights and Choices",
-    "You can view and edit your profile in the App, make your profile private, turn notifications off, and refuse or withdraw location access in your device settings. You can delete your account and its data in the App under Settings, Privacy & Security, Delete account, or by emailing us. You may also ask us for a copy of your data or to correct it.",
+    "You can view and edit your profile in the App, make your profile private, turn notifications off, withdraw permission for AI features and safety checks in Settings, Privacy & Security, and refuse or withdraw location access in your device settings. You can delete your account and its data in the App under Settings, Privacy & Security, Delete account, or by emailing us. You may also ask us for a copy of your data or to correct it.",
   ],
   [
     "Third-Party Links and Services",
@@ -94,7 +105,7 @@ export default function PrivacyPolicyPage() {
 
           <article className="mt-10 rounded-3xl bg-white p-6 shadow-soft md:p-10">
             <div className="grid gap-4 sm:grid-cols-2">
-              <Meta label="Last updated" value="2026-10-11" />
+              <Meta label="Last updated" value="2026-12-23" />
               <Meta label="Scope" value="Website and App" />
             </div>
             <div className="mt-10 space-y-8">

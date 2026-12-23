@@ -22,7 +22,7 @@ export default function DeleteAccountPage() {
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="rounded-2xl bg-surface-container-low p-5">
                 <p className="text-sm font-semibold uppercase tracking-[0.12em] text-primary">Last updated</p>
-                <p className="mt-2 text-lg text-muted-strong">2026-10-11</p>
+                <p className="mt-2 text-lg text-muted-strong">2026-12-23</p>
               </div>
               <div className="rounded-2xl bg-surface-container-low p-5">
                 <p className="text-sm font-semibold uppercase tracking-[0.12em] text-primary">Developer</p>
@@ -39,6 +39,7 @@ export default function DeleteAccountPage() {
                   <li>Tap Delete account, confirm, and type DELETE.</li>
                 </ol>
                 <p className="mt-3 text-base leading-7 text-muted-strong">Your account and its data are deleted straight away. This cannot be undone.</p>
+                <p className="mt-3 text-base leading-7 text-muted-strong">If you used Sign in with Apple, also open Settings on your iPhone, tap your name, then Sign in with Apple, and remove Zirccle there.</p>
               </section>
 
               <section>
@@ -56,7 +57,7 @@ export default function DeleteAccountPage() {
 
               <section>
                 <h2 className="text-2xl font-semibold text-primary">What is kept</h2>
-                <p className="mt-3 text-base leading-7 text-muted-strong">Server logs are kept for 7 days and error reports for up to 90 days. These do not contain your name or email. We may keep limited information where the law requires it.</p>
+                <p className="mt-3 text-base leading-7 text-muted-strong">Server logs are kept for 7 days and error reports for up to 90 days. These do not contain your name or email. If someone reported you, the report, which can include a copy of the reported text, may be kept without a link to your account. We may keep limited information where the law requires it.</p>
               </section>
 
               <section>
